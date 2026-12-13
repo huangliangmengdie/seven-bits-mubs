@@ -1,0 +1,5 @@
+4 bases: 120 ordered inputs with rotations, permutations and phases.
+All 16 rays matched per input. Each entropy sum: 5 bits.
+5 bases: 120 ordered inputs with rotations, permutations and phases.
+All 40 rays matched per input. Each entropy sum: 7 bits.
+Rejected wrong shape, repeated basis, wrong scale and nonfinite data.

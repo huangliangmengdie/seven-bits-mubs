@@ -1,0 +1,8 @@
+Checked 60 distinct Pauli eigenprojectors times 64 configurations.
+max degree 0: 1 configurations, minimum 7 bits
+max degree 1: 9 configurations, minimum 6 bits
+max degree 2: 31 configurations, minimum 5 bits
+max degree 3: 23 configurations, minimum 4 bits
+Full-set minimizing rays: 40 (4 vertices, 12 midpoints, 24 full support).
+Each single-edge configuration has precisely two minimizing endpoints.
+Wrote states40.csv with exact probabilities and grid64.csv with all attaining IDs.

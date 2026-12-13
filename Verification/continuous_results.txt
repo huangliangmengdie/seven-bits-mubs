@@ -1,0 +1,19 @@
+Seed 261200039. Checked 65536 complex pure states at 256 angle tuples.
+Maximum absolute probability difference in the two frames: 7.77e-16.
+Smallest sampled slack (random states only, in bits):
+  IFJ + information remainder      0.11449054
+  IFK + information remainder      0.06212698
+  IFJK                             0.45304491
+  IFHJ                             0.46517651
+  IFHK                             0.51796617
+  stability lower bound            0.88561353
+Matched proposed equality loci on 60 stabilizer rays and 2187 angle tuples.
+The finite set tests equality witnesses only. Universal necessity needs a proof.
+Near a closed star at A. Trial-state (sum minus 4)/(D log2(1/D)):
+  D = 2.04212002e-02     ratio = 1.1514989
+  D = 1.28139932e-03     ratio = 0.9494740
+  D = 8.01073184e-05     ratio = 0.8663351
+  D = 5.00678499e-06     ratio = 0.8209796
+  D = 3.12924365e-07     ratio = 0.7924146
+  D = 1.95577740e-08     ratio = 0.7727726
+  D = 1.22236088e-09     ratio = 0.7584378

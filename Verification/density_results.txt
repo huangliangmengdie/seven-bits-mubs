@@ -1,0 +1,7 @@
+All 400 squared overlaps agree exactly.
+Complex frame identity in 16 independent entries: zero residue.
+Depolarized vertex, t=1/2: purity 7/16, five distributions checked exactly.
+Rank 1: 4096 random inputs, minimum slack 0.20321548 (five) and 0.24442479 (four).
+Rank 2: 4096 random inputs, minimum slack 0.53418722 (five) and 0.68736592 (four).
+Rank 3: 4096 random inputs, minimum slack 0.87574352 (five) and 1.06540955 (four).
+Rank 4: 4096 random inputs, minimum slack 1.12660533 (five) and 1.23881666 (four).

@@ -1,0 +1,5 @@
+Pauli purity: exact residue = 0
+Fifteen squares: exact residue = 0
+Simplex cubic: exact residue = 0
+Simplex quartic: exact residue = 0
+Small-energy polynomial: exact residue = 0

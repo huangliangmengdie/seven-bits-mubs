@@ -1,0 +1,179 @@
+\clearpage
+\hd{A}{Continuous angles and three-basis inequalities}
+\noindent
+Scacchetti \cite[Sec.~8]{sc} also asks what survives away from the 64 points of Section~5. We retain the vertex frame and the assignment of angles in the table there. For vertex amplitudes $w_A,w_B,w_C,w_D$, the two output amplitudes on an edge $PQ$ with angle $\alpha$ are, up to phases and order,
+\[
+ \tfrac12\big((w_P+w_Q)\pm e^{-i\alpha}(w_P-w_Q)\big).
+\]
+The four $F$ outputs are $\tfrac12((w_A+w_D)\pm i e^{-ix}(w_B-w_C))$ and
+$\tfrac12(-(w_A-w_D)\pm(w_B+w_C))$. Basis $I$ is unchanged. Thus all seven real angles can vary independently. We use $H(O)$ for the entropy of the signs of an involution $O$. Classical conditional entropies and mutual information below use jointly measurable observables only.
+
+\begin{theorem}\label{th:three}
+With $X_j,Y_j,Z_j$ the Pauli matrices in the vertex frame,
+\[
+ H_I+H_F+H_J\geq 3+\mathrm{I}(Z_1:X_2),\qquad
+ H_I+H_F+H_K\geq 3+\mathrm{I}(Z_2:X_1).
+\]
+Both bounds hold for every density matrix. The common constant three is sharp.
+\end{theorem}
+
+\noindent
+Put $C=X_1X_2$, $E=Z_1Z_2$ and $D=CE=-Y_1Y_2$. We use the following local notation for the seven biases, with the expectation taken in the measured state:
+\[
+ (a,b,\xi,\eta,c,d,e)=\big(\langle Z_1\rangle,\langle Z_2\rangle,\langle X_1\rangle,\langle X_2\rangle,\langle C\rangle,\langle D\rangle,\langle E\rangle\big).
+\]
+ For anticommuting involutions, the biases $u,v$ obey $u^2+v^2\leq1$, by squaring their linear combination with coefficients $u,v$. By (3) the two binary entropies sum to at least one.
+
+Group the two pairs of $F$ outputs by $D$. In the positive sector the paths are
+$(w_A+w_D)/\sqrt2,(w_B-w_C)/\sqrt2$. In the negative sector they are
+$-(w_A-w_D)/\sqrt2,(w_B+w_C)/\sqrt2$. Reading the path measures $E$, while the $F$ output within the sector measures an unbiased superposition of the two paths. Similarly, $J$ reads $Z_1$ and then a direction in the second qubit's $YZ$ plane. Interchanging qubits gives the description of $K$. Consequently
+\begin{align*}
+ H_F&\geq h(d)+1-H(E\mid D)\ \geq\ 1+h(d)-h(e),\\
+ H_J&\geq h(a)+1-H(X_2\mid Z_1),\qquad
+ H_K\geq h(b)+1-H(X_1\mid Z_2).
+\end{align*}
+An empty sector contributes zero throughout.
+
+To bound the cost of conditioning, put $G(t)=h(\sqrt{1-t^2})$ on $[0,1]$. This is the function used by Wootters in the entanglement of formation \cite[Eq.~(8)]{wootters}. It is increasing and convex. Indeed, writing $v=\sqrt{1-t^2}$,
+\[
+ G''(t)=\frac{\ln(1+v)-\ln(1-v)-2v}{2v^3\ln 2}\geq0
+\]
+in the interior, and continuity includes the endpoints. Below we use only the scalar function and its convexity.
+
+\clearpage
+\hd{B}{A conditional entropy estimate}
+\noindent
+\textit{Proof of Theorem~\ref{th:three}.}
+For a pure state, arrange the amplitudes in the real $X$ eigenbases into
+$\left(\begin{smallmatrix}A&B\\ C'&D'\end{smallmatrix}\right)$ with $X_2$ indexing rows and $X_1$ indexing columns. Set $m=2(|AB|+|C'D'|)$. A nonzero row of weight $p=|A|^2+|B|^2$ contributes $pG(2|AB|/p)$ to $H(X_1\mid X_2)$. Jensen's inequality gives $H(X_1\mid X_2)\geq G(m)$. The opposite shifts of the two diagonals give
+\[
+ a=2\Re(A\bar B+C'\overline{D'}),\qquad
+ (e,d)=2\big(\Re(A\overline{D'}+B\overline{C'}),\Re(A\overline{D'}-B\overline{C'})\big).
+\]
+Expansion into real and imaginary parts yields
+\[
+ a^2+d^2-e^2
+  =4\big(|AB-C'D'|^2-(\Im(A\bar B)-\Im(C'\overline{D'}))^2\big)\leq m^2 .
+\]
+
+Write $\Phi(z)=\phi(\sqrt z)=\sum_{n\geq1} w_n z^n$ with $w_n$ from (3). For $t_i\in[0,1]$ and $\sum_i t_i\leq 1+z$, $0\leq z\leq1$, convexity and monotonicity give $\sum_i\Phi(t_i)\leq1+\Phi(z)$. To see this, transfer mass from a smaller interior entry to a larger one until one reaches a boundary, and repeat. Applied to $a^2,d^2,1-m^2$ this gives
+\[
+ \phi(a)+\phi(d)-\phi(e)\leq 1-\Phi(1-m^2)=G(m).
+\]
+Thus $H(X_1\mid X_2)+H_F+h(a)\geq2$. The terms on this left side are concave in the state, the first because conditioning also on a mixture label can only lower conditional entropy. The inequality extends to every state. Now use $H_I=H(X_2)+H(X_1\mid X_2)$ and the $J$ bound in Appendix~A. Interchanging the qubits proves the other assertion because $C,D,E$ are unchanged and the bound for $F$ uses only $D,E$. At $x=\pi/2$, the real midpoint of $AB$ has entropies $1,1,1$ in $I,F,J$ for all $J$ angles. The midpoint of $AC$ works for $K$.\hfill$\square$
+
+\hd{C}{Four measurements with two variable edge bases}
+\begin{theorem}[Conjecture 4.3 of \cite{sc}]\label{th:four}
+For all angles and all states, $H_I+H_F+H_J+H_K\geq4$.
+\end{theorem}
+\noindent
+For this proof take $c\geq0$ by reversing the $X_1,C,D$ labels together if necessary. Write $p=(1+c)/2$, $q=(1-c)/2$. Within the two sectors of $C$, let $u,v$ denote the conditional biases of $X_2$ and $s,t$ those of $E$. These local variables do not denote angles. The sector observables anticommute, so
+\[
+ u^2+s^2\leq1,\quad v^2+t^2\leq1,\qquad
+ \eta=pu+qv,\quad \xi=pu-qv,\quad e=ps+qt,\quad d=ps-qt .
+\]
+The chain rule gives $H_I=h(c)+p h(u)+q h(v)$. We set all biases in an empty sector to zero.
+
+\clearpage
+\hd{C.1}{Keeping the smaller sector}
+\noindent
+Set $M=1-c^2$. Anticommutation with $C$ gives $a^2,b^2\leq M$. In the two sectors of $E$, the conditional bias vectors of $(Z_1,C)$ multiplied by $1\pm e$ are $(a\pm b,c\pm d)$, respectively. Their lengths are at most $1\pm e$. Squaring and adding gives
+\[
+ a^2+b^2+c^2+d^2\leq 1+e^2.
+\]
+In a $Z_1$ sector with $X_2$ bias $z$, the second step of $J$ has bias of modulus at most $\sqrt{1-z^2}$. Its entropy is at least $G(|z|)$. Convexity, monotonicity and (3) therefore imply
+\[
+ H_J\geq h(a)+G(|\eta|)\geq h(a)+k(\eta),\qquad
+ H_K\geq h(b)+k(\xi),\quad
+ k(z)=z^2+\tfrac4{15}z^2(1-z^2).
+\]
+The two replacements by $k$ use $11/40>4/15$. On adding the estimates for $I,F,J,K$ we obtain the lower bound $4+\Lambda-W$, where
+\begin{align*}
+ \Lambda&=1+\phi(e)-\phi(a)-\phi(b)-\phi(c)-\phi(d),\\
+ W&=p\phi(u)+q\phi(v)-k(pu+qv)-k(pu-qv).
+\end{align*}
+We show $W\leq R(1-t^2)\leq\Lambda$ with $R=\max(0,(1-c)(6c-1)/10)$.
+
+First put $U=u^2,V=v^2$. By (3), $W\leq f(U,V)=pU+qV-k(pu+qv)-k(pu-qv)$. Odd powers cancel and the coefficients of $U^2,V^2$ are $8p^4/15,8q^4/15$. Bounding this separately convex polynomial by its two successive chords, we need just the four corners:
+\[
+\begin{array}{c|l}
+ (U,V)&f(U,V)\\ \hline
+ (0,0)&0\\
+ (1,0)&p-2k(p)\leq0\\
+ (1,1)&-k(c)\leq0\\
+ (0,1)&q-2k(q)\leq q-12q^2/5=(1-c)(6c-1)/10.
+\end{array}
+\]
+The last step uses $q\leq1/2$. Hence $W\leq(1-U)VR\leq(1-t^2)R$. The factor $1-t^2$ will matter when $d^2>e^2$.
+
+For the converse estimate put $L=1-\Phi(c^2)-\Phi(M)$ and $T_0=\Phi(M)-w_1M$. Since $w_1\leq29/40$ and $w_2\leq1/8$, bounding all powers from the third on by $z^3$ gives
+\[
+ \Phi(z)\leq z-\tfrac{11}{40}z(1-z)-\tfrac3{20}z^2(1-z).
+\]
+In particular
+\[
+ L\geq\tfrac7{10}c^2 M\geq R,\qquad L+T_0\geq\tfrac{11}{40}(1+c^2)M\geq2R .
+\]
+For the last comparisons, after removing $1-c$, the cubics to check are $7c^3+7c^2-6c+1$ and $11c^3+11c^2-37c+19$. Use $c^3\geq3z^2c-2z^3$ with $z=3/10,3/4$ respectively. Both resulting quadratics have positive leading coefficient and negative discriminant.
+
+\clearpage
+\hd{C.2}{Completing the four-basis bound}
+\noindent
+If $d^2\leq e^2$, we have $a^2,b^2\leq M$ and $a^2+b^2\leq M+e^2-d^2$. The same transfer argument as in Appendix~B, now with cap $M$, gives
+$\phi(a)+\phi(b)\leq\Phi(M)+\Phi(e^2-d^2)$, also true by monotonicity if $e^2-d^2>M$. Since $\Phi(e^2-d^2)+\Phi(d^2)\leq\Phi(e^2)$, this gives $\Lambda\geq L\geq R$.
+
+If $d^2>e^2$, then $d^2-e^2=-Mst$ forces $s,t$ to have opposite signs. Set $r=-st\in(0,1]$, so $a^2+b^2\leq M(1-r)$. With the positive series for $\Phi$,
+\[
+ \phi(a)+\phi(b)\leq\Phi(M(1-r))
+   \leq (1-r)\Phi(M)-r(1-r)T_0 .
+\]
+For every $n\geq1$ the difference
+$(p|s|+q|t|)^{2n}-(p|s|-q|t|)^{2n}$
+contains only positive terms with both powers of $|s|,|t|$ odd. Factoring out $r$ and increasing the remaining powers to one gives
+$d^{2n}-e^{2n}\leq r(1-c^{2n})$. Summing with weights $w_n$ yields
+$\phi(d)-\phi(e)\leq r(1-\phi(c))$. Thus
+\[
+ \Lambda\geq(1-r)(L+rT_0)
+ \geq(1-r^2)R\geq(1-t^2)R\geq W .
+\]
+This proves Theorem~\ref{th:four}. A vertex common to closed $J$ and $K$ edges attains four.\hfill$\square$
+
+\hd{D}{Exactly when a different quadruple has minimum four}
+\noindent
+For $M=J$ or $K$, the pairs $(I,M)$ and $(F,H)$ are unbiased. Hence $q_{IFHM}\geq4$, where $q$ denotes the minimum sum of the indicated entropies. The alternatives of \cite[Prop.~4.1]{sc} are also necessary. Equality holds precisely when one of the following occurs:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Both $M$ edges are closed.
+\item $x\in\pi/2+\pi\mathbb Z$ and both $H$ edges are closed.
+\item A closed $M$ edge and a closed $H$ edge share a vertex.
+\end{enumerate}
+Real midpoints of an $H$ edge, of an $M$ edge, or the common vertex give the three witnesses, respectively. Conversely, by concavity and compactness take a minimizing pure state. Both pairs must saturate their two-bit bounds. The equality theorem for unbiased pairs \cite[Thm.~IV.1]{abdel} gives $H_I\in\{0,1,2\}$ since the distributions are uniform on supports with product of sizes four. If $H_I=0$ all other entropies equal two, impossible. If $H_I=2$ then $H_M=0$ and the $FHM$ sum is two. By \cite[Thm.~3.2]{sc} this forces case 3. If $H_I=1$, unbiasedness gives $H_F,H_H\geq1$ and both must be one. By \cite[Thm.~3.1]{sc}, a real midpoint outside the $H$ edges requires case 2. At a real $H$ midpoint the two $M$ edges each have mass $1/2$. Entropy one in $M$ forces both conditional entropies to vanish, which is case 1.
+
+\clearpage
+\hd{E}{Control of all three edge directions}
+\noindent
+For an edge angle let $\delta(\alpha)=\arccos|\cos\alpha|$. For a vertex $\nu$ write $\alpha_M(\nu)$ for the angle of the incident edge of matching $M$ and put
+\[
+ d_*=\min_\nu\max_{M\in\{H,J,K\}}\delta(\alpha_M(\nu)),\qquad
+ g(z)=h(\cos z).
+\]
+This is the least angular tolerance permitting the three edges of a common star to close. The five-basis minimum satisfies
+\[
+ \boxed{\qquad g(d_*/2)\leq q_{IFHJK}-4\leq 3g(d_*) .\qquad}
+\]
+A vertex realizing the minimum in $d_*$ gives the upper bound. For the lower bound, the sum of each quadruple containing $I,F$ is at least four by Appendices~C and D. Thus every one of $H_H,H_J,H_K$ is at most the excess of the five-basis sum over four.
+If that excess were smaller than $g(d_*/2)$, put $C_0=\cos(d_*/2)$ and $r=(1+C_0)/2$. Each edge measurement would have an outcome of probability greater than $r$. Indeed a maximum probability at most $1/2$ forces entropy at least one, and for a maximum in $[1/2,r]$ grouping the other outcomes forces entropy at least $h_2(r)$.
+
+The selected edges have mass greater than $r$ each. Three edges in different matchings form a star or a triangle. A triangle has total mass at most two, while $3r>2$. At the common vertex of the star let the amplitude be $A$, and denote by $B$ the amplitude at the other endpoint of one selected edge. The other two edges omit that endpoint, so $|B|^2<1-r$. If the outcome is $uA+vB$, put $U=|u|$, $|v|^2=1-U^2$. Cauchy--Schwarz gives
+\[
+ r<|uA+vB|^2\leq U(|A|^2+|B|^2)+|B|^2<U+1-r .
+\]
+Indeed, use the vectors $(\sqrt U,\sqrt{1-U})$ and $(\sqrt U |A|,\sqrt{1+U}|B|)$. Hence $U>C_0$, whereas $U\leq\cos(\delta(\alpha)/2)$ by the edge formula. All three angles at this vertex have $\delta(\alpha)<d_*$, a contradiction.
+
+\medskip\noindent
+\textbf{Verification and scope.}
+The Lean statements are \Lean{qIFJ\_ge\_three}, \Lean{qIFK\_ge\_three}, \Lean{qIFJK\_ge\_four}, \Lean{qJ\_eq\_four\_iff}, \Lean{qK\_eq\_four\_iff} and \Lean{Stability.angle\_bound}. The formal proof of Appendix~D derives the necessary conditions directly from amplitudes. It also proves the strengthened three-basis statement for pure states. The mixed-state mutual-information refinement is a paper argument. We do not determine the full continuous minimum or settle Conjecture 5.9 of \cite{sc}.
+
+\medskip\noindent
+\textbf{Provenance.}
+This preprint was developed with OpenAI Codex assistance in literature search, proof development, writing, and formal verification. It has not been peer reviewed. The companion project \Lean{seven-bits-mubs} contains the sources, exact checks and a Chinese companion with further arguments. The references following Section~7 fix the versions against which the questions were checked.

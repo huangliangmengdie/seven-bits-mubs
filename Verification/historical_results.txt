@@ -1,0 +1,7 @@
+Eq. (46) in arXiv:1701.04304v1: the printed M5 has column inner product 1/2.
+The reference family differs only at M5[3,2] (1-based): +i/2 becomes -i/2.
+Eq. (50): 12 examples, plus 4 other rays for the first four bases.
+The latter have form (1, i*s, i*t, s*t)/2 with s,t = +/-1 and bits (2,1,1,1,2).
+IDs: R25 R28 R30 R31
+Eq. (52): 24 examples, plus 16 other rays uniform in the computational basis.
+IDs: R01 R02 R03 R04 R17 R20 R22 R23 R25 R28 R30 R31 R33 R36 R38 R39

@@ -1,0 +1,466 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,array}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{xcolor,fancyhdr,tikz}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{teal}{HTML}{006B66}
+\usepackage[colorlinks,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Seven bits for five mutually unbiased bases in dimension four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\scshape Quantum information\quad/\quad Research note}
+\fancyhead[R]{\small\color{ink}Shannon uncertainty in dimension four}
+\fancyfoot[L]{\small\color{ink}Preprint\quad\textperiodcentered\quad 13 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\newcommand{\hd}[2]{\par\bigskip\pdfbookmark[1]{#1. #2}{section.#1}\noindent{\color{ink}\large\bfseries #1\enspace #2}\par\medskip}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\Arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Lean}[1]{\texttt{\small #1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Seven bits for five mutually unbiased bases\\[3pt]
+in dimension four}\\[9pt]
+{\color{teal}\large A quartic entropy bound and a fifteen-square identity}
+\end{center}
+\smallskip
+\noindent\textbf{Abstract.}
+We prove the tight lower bound of seven bits for the sum of the Shannon entropies of a complete set of mutually unbiased bases in $\mathbb C^4$. Each four-outcome distribution contributes a signed quartic correction. For the five Pauli classes the sum of these corrections is a sum of squares. Exactly forty pure-state rays attain the bound. The bound increases by $(1-\Tr(\rho^2))/\ln 2$ bits for a mixed state. A comparison on the edges of a tetrahedron gives the minimum $7-\Delta$ in all 64 cases of Conjecture~5.3 of Scacchetti \cite{sc}. We prove the three- and four-basis bounds for continuous angles in Appendices A--E. Lean~4 verifies both MUB minima and equality counts for arbitrary density matrices.
+
+\hd{1}{The measurement problem}
+\noindent
+Write $H_B(\rho)=-\sum_j p_j\log_2 p_j$ for the entropy of the outcomes of measuring $\rho$ in an orthonormal basis $B$, with $p_j=\langle b_j|\rho|b_j\rangle$ and $0\log_2 0=0$. Each basis is measured on a fresh, identically prepared copy. Each pair of mutually unbiased bases (MUBs) has squared overlaps $1/4$. A complete set has five members. All complete sets in dimension four are equivalent \cite{bwb}. Section~6 derives the reduction used here. Concavity of Shannon entropy reduces the lower bound to pure states.
+
+The value seven was reported numerically by Riccardi, Macchiavello and Maccone \cite[Eq.~(51)]{rmm} and tested experimentally in \cite{serino}. Scacchetti \cite[Sec.~8]{sc} lists its analytic proof as open. For comparison, Jensen's inequality applied to the collision probabilities gives $5\log_2(5/2)\simeq6.610$. Even optimizing the elementary piecewise-linear entropy bound from collision probabilities gives only $2+3\log_2 3\simeq6.755$ \cite{sr}. The extra information used here is the relation among the five distributions imposed by a single pure state.
+
+\begin{theorem}\label{th:seven}
+For a complete set $\mathcal B$ of MUBs in dimension four and any state $\rho$,
+\[
+             \sum_{B\in\mathcal B} H_B(\rho)\ \geq\ 7 .
+\]
+At equality the five entropies are $1,1,1,2,2$ up to order. Any four MUBs in this dimension have sharp lower bound five.
+\end{theorem}
+
+\noindent
+For the proof put $\sigma_0=I_2$, $\sigma_1=X$, $\sigma_2=Y$, $\sigma_3=Z$, with the convention $Y_{12}=-i$ in one-based indexing. Put $P_{4i+j}=\sigma_i\otimes\sigma_j$, and $b_k=\langle\psi|P_k|\psi\rangle$. The representative consists of the joint eigenbases of the following commuting triples, each with $P_iP_j=P_k$.
+\[
+\begin{array}{c|ccccc}
+B&I&F&H&J&K\\\hline
+(i,j,k)&(1,4,5)&(7,10,13)&(6,9,15)&(2,12,14)&(3,8,11)
+\end{array} \tag{1}
+\]
+The triples partition the nonidentity Pauli operators. Their projectors are $(I_4\pm P_i)(I_4\pm P_j)/4$. Pauli orthogonality gives mutual unbiasedness, and purity gives $\sum_{k=1}^{15}b_k^2=4\Tr(\rho^2)-1=3$. Each row of (1) supplies three Fourier coefficients of its outcome distribution.
+
+\medskip\noindent
+\textbf{Where the extra bound comes from.} The five collision probabilities have a fixed sum. They do not record the signs of the three Fourier coefficients in each row. Keeping the product of these three signs allows the five entropy estimates to constrain each other.
+
+\newpage
+\hd{2}{The scalar inequality}
+\noindent
+Let $p$ be any four-outcome distribution. Express it in Walsh coordinates as
+\[
+ p=\tfrac14(1+x+y+z,\ 1+x-y-z,\ 1-x+y-z,\ 1-x-y+z).
+ \tag{2}
+\]
+For a row $(i,j,k)$ in (1), set $(x,y,z)=(b_i,b_j,b_k)$. Define
+\[
+\begin{split}
+ S&=x^2+y^2+z^2,\quad P=xyz,\quad Q=x^2y^2+y^2z^2+z^2x^2,\\
+ T&=3P-Q,\qquad U=x^2(1-x^2)^2+y^2(1-y^2)^2+z^2(1-z^2)^2 .
+\end{split}
+\]
+\begin{lemma}\label{lem:scalar}
+For every $p$ in (2),
+$\displaystyle H(p)\geq 2-S+T+U/120.$
+\end{lemma}
+\begin{proof}
+Write $h(t)=h_2((1+t)/2)$ for binary entropy in bias coordinates and $\phi(t)=1-h(t)$. The power series for the logarithm gives
+\[
+ \phi(t)=\sum_{n\geq1}\frac{t^{2n}}{2n(2n-1)\ln 2}
+ \leq t^2-\tfrac{11}{40}t^2(1-t^2),\qquad |t|\leq1.
+ \tag{3}
+\]
+Indeed the coefficients are positive and sum to one by continuity at $1$. The first is at most $29/40$, and all higher powers are at most $t^4$. The first-coefficient estimate also follows from $\ln 2\geq 2(1/3+1/81)$.
+
+The target $2-S$ alone cannot work for every distribution. For example, at $(0,1/3,1/3,1/3)$ it equals $5/3$, exceeding the entropy $\log_2 3$. To find a usable correction, retain the conditional biases in a binary splitting of (2).
+
+Group the first two outcomes and the last two. Their masses are $p_\pm=(1\pm x)/2$, and their conditional biases are $u_\pm=(y\pm z)/(1\pm x)$. Set the conditional bias to zero if the mass vanishes. The two conditional biases satisfy $2p_\pm u_\pm=y\pm z$ even for an empty block. With $D=2-H(p)$ the chain rule reads
+\[
+ D=\phi(x)+p_+\phi(u_+)+p_-\phi(u_-).
+\]
+Since $(1-x^2)\sum_\pm p_\pm u_\pm^2=y^2+z^2-2xyz$, using (3) on $x$ and $\phi(u)\leq u^2$ inside each block gives
+\[
+ (1-x^2)(S-D)\geq 2P-x^2(y^2+z^2)+\tfrac{11}{40}x^2(1-x^2)^2 .
+\]
+This also holds at $x=\pm1$, where $y=\pm z$ with the same sign convention. Add its three cyclic versions to obtain
+\[
+  (3-S)(S-D-T)\geq (S-1)T+\tfrac{11}{40}U. \tag{4}
+\]
+We show $(1-S)T\leq U/4$ below. Equation (4) then gives $S-D-T\geq U/120$ for $S<3$. At $S=3$, all three biases have modulus one, $T=U=0$ and the assertion follows from $H(p)\geq0$.
+
+\smallskip\noindent
+\emph{Case $1\leq S\leq3$.}
+The elementary symmetric polynomials of (2) give
+\[
+ 1-S+2P=16\!\sum_{i<j<k}p_ip_jp_k\geq0,\qquad
+ (1-S)^2+8P-4Q=256\!\prod_i p_i\geq0.
+\]
+Hence $T\geq P-(S-1)^2/4\geq(S-1)(3-S)/4\geq0$.
+
+\newpage
+\noindent
+\emph{Case $0\leq S\leq1$.} Set $A=1-S$. Expansion yields
+\[
+ U-4AT=SA^2+(1+7A)Q+3P^2-12AP. \tag{5}
+\]
+If $0<S\leq3/5$, Cauchy--Schwarz gives $SQ\geq9P^2$ by pairing $(x,y,z)$ and $(yz,zx,xy)$. Multiply (5) by $S$ to obtain a lower bound of
+\[
+ (SA-6P)^2+(36-60S)P^2\geq0.
+\]
+The case $S=0$ is immediate. For $3/5\leq S\leq1$, let $B=1+7A$ and $t=3A/B$. AM--GM applied to $x^2y^2,y^2z^2,z^2x^2,t^4$ gives $Q+t^4\geq4tP$. Thus $BQ\geq12AP-Bt^4$. Finally $SB^3\geq(3/5)147A^2\geq81A^2$, which implies $SA^2\geq Bt^4$. This completes the proof of (5) and the lemma.
+\end{proof}
+
+\hd{3}{The cancellation across five bases}
+\noindent
+The correction $T$ may be negative. For $p=(0,1/3,1/3,1/3)$ it equals $-4/27$. Its sign after summation is the key feature of the five quantum measurements.
+
+\begin{lemma}\label{lem:cert}
+Put $b_0=\langle\psi|\psi\rangle$ and allow $\psi$ to be unnormalized. In the notation of (1),
+\[
+ 2\sum_{\text{rows}}(3b_0 P-Q)=\sum_{\ell=1}^{15}L_\ell^2. \tag{6}
+\]
+The entries below are the fifteen $L_\ell$, where $[i,j]$ denotes $b_i b_j$.
+\end{lemma}
+\newcommand{\pr}[2]{[#1,#2]}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$\pr23-\pr67$ & $\pr13-\pr{13}{15}$ & $\pr12-\pr9{10}$\\
+$\pr8{12}-\pr9{13}$ & $\pr27-\pr36$ & $\pr17+\pr8{14}$\\
+$\pr16+\pr{11}{12}$ & $\pr4{12}-\pr7{15}$ & $\pr2{11}+\pr4{13}$\\
+$\pr1{11}+\pr6{12}$ & $\pr1{10}-\pr29$ & $\pr48-\pr6{10}$\\
+$\pr2{15}+\pr58$ & $\pr1{15}-\pr3{13}$ & $\pr1{14}+\pr78$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+This is a polynomial identity. To check it directly, write $\psi=(a,b,c,d)^{\mathsf T}$, use $r_{ab}=2\Re(\bar a b)$, $s_{ab}=2\Im(\bar a b)$ and $p_a=|a|^2$, and similarly for other indices. The complete substitution is
+\[
+\begin{array}{rcl}
+ (b_1,b_{13},b_2,b_{14})&=&(r_{ab}+r_{cd},r_{ab}-r_{cd},s_{ab}+s_{cd},s_{ab}-s_{cd}),\\
+ (b_4,b_7,b_8,b_{11})&=&(r_{ac}+r_{bd},r_{ac}-r_{bd},s_{ac}+s_{bd},s_{ac}-s_{bd}),\\
+ (b_5,b_{10},b_9,b_6)&=&(r_{ad}+r_{bc},r_{bc}-r_{ad},s_{ad}+s_{bc},s_{ad}-s_{bc}),\\
+ b_0&=&p_a+p_b+p_c+p_d,\\
+ (b_3,b_{12},b_{15})&=&2(p_a+p_c,p_a+p_b,p_a+p_d)-b_0(1,1,1).
+\end{array}
+\]
+Substitution in (6) and collection of monomials in the eight real coordinates cancels every coefficient. The accompanying Lean proof \Lean{Pauli.exact\_certificate} performs this expansion by ring normalization. The script \Lean{exact\_certificate.py} independently constructs the tensor products and verifies a zero polynomial over the Gaussian rationals.
+\end{proof}
+
+\newpage
+\hd{3a}{Why there are fifteen squares}
+\noindent
+Here is a second proof of (6) that explains its form. Represent the fifteen Pauli labels by the edges of a complete graph on six vertices. The underlying incidence geometry is classical \cite[Fig.~1]{geo}. Give the edges signs by placing the biases in the upper triangle of a skew-symmetric matrix $A$:
+\[
+ A=\begin{pmatrix}
+  0&-b_{12}&b_8&b_5&b_6&b_7\\
+  *&0&-b_4&b_9&b_{10}&b_{11}\\
+  *&*&0&b_{13}&b_{14}&b_{15}\\
+  *&*&*&0&-b_3&b_2\\
+  *&*&*&*&0&-b_1\\
+  *&*&*&*&*&0
+ \end{pmatrix}
+ \qquad
+ \begin{array}{c|ccc}
+ &\multicolumn{3}{c}{\text{Perfect matching}}\\\hline
+ I&56&23&14\\
+ F&16&25&34\\
+ H&15&24&36\\
+ J&46&12&35\\
+ K&45&13&26
+ \end{array}
+\]
+The five matchings partition the edges. For a matching $ij,kl,uv$, let $\epsilon$ be the sign of the permutation $(i,j,k,l,u,v)$. Directly from the table,
+$P=\epsilon A_{ij}A_{kl}A_{uv}$. Reordering the three pairs or reversing any pair leaves the expression invariant.
+
+\medskip\noindent
+\textbf{Pure-state constraints.}
+For a unit vector,
+\[
+ AA^{\mathsf T}=I_6,\qquad
+ \epsilon A_{uv}=A_{ij}A_{kl}-A_{ik}A_{jl}+A_{il}A_{jk}.
+\]
+These identities can be checked by the substitution in Section~3. To see them geometrically, write $A$ in blocks as $\left(\begin{smallmatrix}[r]_\times&C\\-C^{\mathsf T}&[s]_\times\end{smallmatrix}\right)$, with $r,s$ the local Bloch vectors, $[r]_\times v=r\times v$, and $C$ the correlation matrix. Local unitaries act by congruence with $\operatorname{diag}(R,S)$ for $R,S\in\mathrm{SO}(3)$. For a Schmidt vector $\cos\theta\ket{00}+\sin\theta\ket{11}$ the only possibly nonzero upper entries are $A_{12}=A_{45}=-\cos2\theta$, $A_{14}=-A_{25}=\sin2\theta$, and $A_{36}=1$. Thus $AA^{\mathsf T}=I_6$ and $\operatorname{Pf}(A)=1$, both invariant under the congruence. Differentiating $\operatorname{Pf}(A)^2=\det A$ in one independent entry $A_{uv}$ before using $A^{-1}=-A$ and $\operatorname{Pf}(A)=1$ gives the signed complementary Pfaffian above.
+
+\medskip\noindent
+\textbf{Regroup the four-cycles.}
+Write $T$ as the cyclic sum of $P-A_{ij}^2A_{kl}^2$ over the three choices of the omitted edge $uv$. Set $t_w^{rs}=A_{rw}A_{sw}$. The complementary identity gives
+\[
+ P-A_{ij}^2A_{kl}^2
+ =A_{ij}A_{kl}(A_{il}A_{jk}-A_{ik}A_{jl})
+ =-t_j^{ik}t_l^{ik}-t_j^{il}t_k^{il}.
+\]
+Each monomial is a four-cycle. Count it at both pairs of opposite vertices, using $t_j^{ik}t_l^{ik}=t_i^{jl}t_k^{jl}$. This doubles the left side.
+
+Fix an opposite pair $u,v$ and abbreviate $t_w=t_w^{uv}$. Let $ab,cd$ be the two other edges of the matching containing $uv$. For a choice of two more vertices $w,z$, the edge on the unused two vertices selects a unique matching. If $wz=ab$ or $cd$, this matching pairs $u$ with $v$, making them adjacent in both cycles. Otherwise it pairs $u,v$ with $w,z$, making $u,v$ opposite in exactly one cycle, with contribution $-t_w t_z$. Summing the four surviving choices gives
+\[
+               -(t_a+t_b)(t_c+t_d)=(t_a+t_b)^2
+\]
+by orthogonality of rows $u,v$. The fifteen pairs give the squares in (6) up to sign and choice of companion edge. For $uv=56$ choose $ab=14$ to get $b_6b_7-b_2b_3$. Homogeneity extends the formula to all vectors. The independent Lean proof is \Lean{Matching.matching\_nonneg}.
+
+\newpage
+\hd{4}{Equality in the seven-bit bound}
+\noindent
+For a unit vector, Lemmas~\ref{lem:scalar} and~\ref{lem:cert} and $\sum S=3$ imply the stronger inequality
+\[
+ \boxed{\displaystyle\sum_{B\in\mathcal B}H_B\ \geq\
+  7+\frac12\sum_{\ell=1}^{15}L_\ell^2+
+  \frac1{120}\sum_{k=1}^{15} b_k^2(1-b_k^2)^2.} \tag{7}
+\]
+For $\ket{00}$, the three diagonal Pauli operators numbered $3,12,15$ are deterministic and appear in three different rows. The other two rows are uniform. This proves sharpness.
+
+\begin{proof}[Proof of the equality statements in Theorem~\ref{th:seven}]
+At equality (7) implies $b_k\in\{0,1,-1\}$. Purity leaves exactly three deterministic nonidentity Pauli operators. A state with expectation $\pm1$ is an eigenstate. Two Pauli operators with a common eigenvector must commute since anticommuting involutions have no common eigenvectors. The product of two distinct deterministic Pauli operators, up to sign, is the third.
+
+Call a set of three pairwise commuting nonidentity Pauli labels a line. Each of the fifteen labels commutes with six other distinct nonidentity labels. Any two such labels determine a unique line, so there are $15\cdot 6/6=15$ lines. One can count the six by representing the labels as vectors in $\mathbb F_2^4$, where the commutation condition is one nonzero linear equation. Equivalently one may enumerate the sixteen tensor products.
+
+A line in (1) gives a basis state and hence entropy sum eight. Each of the other ten lines meets three rows in exactly one point each, since two points determine a line. Its four joint eigenstates have profile $(1,1,1,2,2)$, in some order. These forty rays are distinct, as the three deterministic labels recover the line and two eigenvalues recover the ray.
+
+Deleting any one basis from (7) costs at most two bits. A fixed row meets six of the ten external lines, two through each point. Four external lines are disjoint from it. Their sixteen joint eigenstates have uniform outcomes in the deleted basis and attain five bits on the remaining four. Conversely a four-basis minimizer must have that uniform distribution and saturate (7). Section~4a excludes mixed minimizers in both cases.
+\end{proof}
+
+\medskip\noindent
+\textbf{The forty rays in coordinates.}
+Use the vertex frame $V=(v_A,v_B,v_C,v_D)$ of \cite[Sec.~2.3]{sc}, whose columns in the original coordinates are
+\[
+  V=\tfrac12\begin{pmatrix}
+   1&1&1&1\\-1&1&1&-1\\-1&-1&1&1\\-1&1&-1&1
+  \end{pmatrix}.
+\]
+In this frame $A,B,C,D$ mean $00,01,10,11$. In these Pauli coordinates denote a unit coordinate vector by $e_i$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}clc@{}}
+\toprule
+Support & Representative up to global phase & Count\\
+\midrule
+1 & $e_i$ & 4\\
+2 & $(e_i\pm e_j)/\sqrt{2}$ with $i<j$ & 12\\
+4 & $(1,u,v,w)^{\mathsf T}/2$ with one real sign and two imaginary signs & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The last row assigns $\pm1$ to one of $u,v,w$ and $\pm\mathrm i$ to the other two, independently. Substitution into (2) verifies all forty rays. In the original coordinates of \cite{sc}, $e_A$ is $(1,-1,-1,-1)^{\mathsf T}/2$.
+
+\smallskip\noindent
+{\footnotesize\textbf{Comparison with the examples in \cite{rmm}.}
+In arXiv:1701.04304v1, Eq.~(46), the first two columns of $M_5$ have inner product $1/2$ as printed. We use $K$ of \cite{sc}, differing only in entry $(3,2)$, which is $-\mathrm i/2$. The 24 examples in Eq.~(52) are complemented by 16 rays uniform in $I$. For the first four bases, add $(1,\mathrm i s,\mathrm i t,st)^{\mathsf T}/2$ with $s,t\in\{\pm1\}$ to the 12 examples in Eq.~(50).\par}
+
+\newpage
+\hd{4a}{A quantitative gap for mixed states}
+\noindent
+Put $\mathcal P=\Tr(\rho^2)$. The dimension-four collision identity gives a correction controlled by the purity.
+
+\begin{corollary}
+For the five bases in Theorem~\ref{th:seven} and any $C\in\mathcal B$,
+\[
+ \sum_{B\in\mathcal B}H_B(\rho)\ \geq\ 7+\frac{1-\mathcal P}{\ln 2},\qquad
+ \sum_{B\in\mathcal B\setminus\{C\}}H_B(\rho)\ \geq\
+ 5+\frac{1-\mathcal P}{\ln 2}.
+\]
+Both minima over all density matrices thus require $\mathcal P=1$.
+\end{corollary}
+\begin{proof}
+Use natural logarithms temporarily. On a probability simplex define
+\[
+             f(p)=-\sum_i p_i\ln p_i+\sum_i p_i^2.
+\]
+We first show that $f$ is concave. On a segment $p(t)=p+t u$ we have $\sum_i u_i=0$.
+At an interior point any vanishing coordinate is identically zero along the segment and can be omitted. For each $i$,
+$2|u_i|\leq\sum_j|u_j|$ by the triangle inequality. Multiply by $|u_i|$ and sum. Then Cauchy--Schwarz gives
+\[
+       2\sum_i u_i^2\ \leq\ \Big(\sum_i |u_i|\Big)^2
+         \ \leq\ \sum_i\frac{u_i^2}{p_i(t)}.
+\]
+The second derivative of $f(p(t))$ is the leftmost expression minus the rightmost, hence is nonpositive. Continuity handles the endpoints.
+
+For mixed states the fifteen expectations are $b_k=\Tr(\rho P_k)$. The orthogonal Pauli expansion, together with (2), gives
+\[
+      \sum_{B,j}(p_j^B)^2=\tfrac14\Big(5+\sum_{k=1}^{15}b_k^2\Big)
+                        =1+\mathcal P.
+\]
+On every pure component of a spectral decomposition, the sum of the five $f$ values is at least $7\ln 2+2$. Concavity therefore implies
+\[
+  (\ln 2)\sum_B H_B(\rho)+1+\mathcal P\ \geq\ 7\ln 2+2 .
+\]
+Delete one measurement to obtain the second inequality.
+\end{proof}
+
+\noindent
+For instance, $\mathcal P=0.90$ implies a lower bound of $7.14426$ bits for the full set. We make no optimality claim for the coefficient $1/\ln 2$. The formalization starts from a positive semidefinite matrix of trace one. It uses the spectral theorem and counts the distinct matrices achieving the two minima.
+
+\hd{5}{From the complete set to a graph}
+\noindent
+Use the vertex frame of Section~4. At the complete point, the basis $I$ consists of sign vectors of even parity divided by two and $F$ of sign vectors of odd parity divided by two, in both cases modulo overall sign. These are the first two rows of (1). The other three bases use the matchings below. On a balanced edge $mn$ the columns are $(v_m\pm \mathrm i v_n)/\sqrt2$. On a closed edge they are $v_m,v_n$.
+
+\newpage
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{ccll}
+\toprule
+Basis & Pauli labels at the complete point & First edge & Second edge\\
+\midrule
+$H$ & $6,9,15$ & $BC$ with angle $y$ & $AD$ with angle $z$\\
+$J$ & $2,12,14$ & $AB$ with angle $r$ & $CD$ with angle $s$\\
+$K$ & $3,8,11$ & $AC$ with angle $t$ & $BD$ with angle $u$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Here $x=\pi/2\bmod\pi$ for $F$. For each edge, an angle of $0\bmod\pi$ means closed and $\pi/2\bmod\pi$ means balanced. The graph $G$ has vertices $A,B,C,D$ and the closed edges. Let $d_i$ be its degrees and $\Delta=\max_i d_i$.
+
+\begin{theorem}[Conjecture 5.3 of \cite{sc}]\label{th:grid}
+For any of the $2^6$ assignments of edge types, the five-basis minimum is $7-\Delta$.
+If the graph is nonempty, its minimizing pure states are the vertices of maximum degree and the two real midpoints $(v_i\pm v_j)/\sqrt2$ of each balanced edge joining two such vertices.
+\end{theorem}
+\begin{proof}
+Put $p_i=|\langle v_i|\psi\rangle|^2$. The total probability carried by an edge $ij$ is $\mu_{ij}=p_i+p_j$ for either choice of basis on it. The chain rule splits the entropy of a matching into the entropy of its two edge masses and the weighted conditional entropies inside the edges. Closing one edge therefore costs at most $\mu_{ij}$ bits. Summing over the closed edges gives
+\[
+ \Sigma_G(\psi)\ \geq\ \Sigma_{\varnothing}(\psi)-\sum_{ij\in G}\mu_{ij}
+  =\Sigma_{\varnothing}(\psi)-\sum_i d_i p_i \ \geq\ 7-\Delta . \tag{8}
+\]
+A vertex $i$ has entropies two in $I,F$, one for each incident balanced edge, and zero for each incident closed edge. It therefore attains $7-d_i$.
+
+Equality requires a minimizer of the complete set supported on vertices of maximum degree. It also requires the full loss on every occupied closed edge. On such an edge the entropy after closing must be zero conditionally, so at most one endpoint can carry weight. Conversely this support condition ensures the original conditional entropy was one. The support must therefore be independent in $G$.
+
+To finish, $b_3,b_{12},b_{15}$ are the three vertex-distribution biases. At a minimizer each is zero or $\pm1$. If two are deterministic, so is the third. Consequently the vertex distribution is uniform on four, two or one vertices. A nonempty graph excludes support on all four. On two vertices, the real and imaginary parts of the relative phase, up to signs, occur among the biases in the substitution for (6). They must be in $\{0,1,-1\}$, so the phase is $\pm1$ or $\pm i$. The imaginary choices give a basis vector of the complete set and are excluded. The real midpoints have entropies $1,1$ in $I,F$ and $1,2,2$ in the edge bases of the complete set. Their support condition is exactly the one stated.
+\end{proof}
+
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k/\lab in {0/7,1/6,2/5,3/4}{
+ \begin{scope}[xshift=\k*3.65cm]
+  \coordinate (a) at (0,1.62);
+  \coordinate (b) at (-1.04,-0.15);
+  \coordinate (c) at (1.04,-0.15);
+  \coordinate (d) at (0,.46);
+  \draw[gray!64,densely dashed,line width=.65pt] (a)--(b)--(c)--cycle (a)--(d)--(b) (d)--(c);
+  \ifnum\k>0 \draw[teal,line width=1.7pt] (a)--(b);\fi
+  \ifnum\k>1 \draw[teal,line width=1.7pt] (a)--(c);\fi
+  \ifnum\k>2 \draw[teal,line width=1.7pt] (a)--(d);\fi
+  \foreach \v in {a,b,c,d}{\fill[ink] (\v) circle(2.4pt);}
+  \node[font=\small] at (0,-.65) {$\Delta=\k,\quad q=\lab$};
+ \end{scope}
+}
+\end{tikzpicture}\\[3pt]
+\small Four examples of (8). Thick lines mark closed edges and dashed lines mark balanced edges.
+\end{center}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Maximum degree $\Delta$ & 0 & 1 & 2 & 3\\
+\midrule
+Number of labelled graphs & 1 & 9 & 31 & 23\\
+Minimum in bits & 7 & 6 & 5 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\hd{6}{Reduction from arbitrary mutually unbiased bases}
+\noindent
+We give an elementary derivation of the part of the known classification \cite{bwb} needed here. This is also the reduction used by the Lean proof. Use row matrices for measurements, so each row is the adjoint of an outcome ket. Right multiplication of every matrix by $T^\dagger$ for a common unitary $T$, accompanied by $\rho\mapsto T\rho T^\dagger$, preserves the probabilities and the purity. Permuting rows and changing row phases preserves the entropy.
+
+\medskip\noindent
+\textbf{One free phase.} Fix the first basis as the identity. Double the second measurement matrix and dephase it so the top row and first column are all ones. Each remaining row $(1,a,b,c)$ has unit-modulus entries with sum zero. Adding this equation to its conjugate multiplied by $abc$ gives $(1+a)(1+b)(1+c)=0$. The remaining three entries thus include $-1$ and an opposite pair.
+
+Permute the last three columns so the second row is $(1,-1,a,-a)$. If the third row has $-1$ in the same position, the column sum forces $+1$ in the bottom row there. Otherwise the third row is $(1,b,-1,-b)$ or $(1,b,-b,-1)$. Orthogonality gives $(1-a)(1-\bar b)=0$ or $(1+a)(1-\bar b)=0$, respectively. In all cases there is a $+1$ in the lower three-by-three block. Move it to the top left of that block. Row and column sums and orthogonality to the second row now give the following measurement matrix:
+\[
+ F(\omega)=\tfrac12\begin{pmatrix}
+ 1&1&1&1\\1&1&-1&-1\\1&-1&\omega&-\omega\\1&-1&-\omega&\omega
+ \end{pmatrix},\qquad |\omega|=1 .
+\]
+
+\noindent
+\textbf{Unbiased rows in a real plane.}
+In the vertex frame of Section~4 write a row of an extra basis as $(a,b,c,d)$ and use $a\cdot b=\Re(a\bar b)$. Unbiasedness to the identity, by taking differences of the even-parity probabilities, implies
+\[
+ a\cdot b+c\cdot d=a\cdot c+b\cdot d=a\cdot d+b\cdot c=0.
+\]
+The first two rows of $F(\omega)$ give $a\cdot d=b\cdot c$ and $(a-d)\cdot(b+c)=0$.
+Thus $a\perp d$, $b\perp c$, and both $a,d$ are perpendicular to $b+c$. If $b+c=0$, then $b=c=0$. Otherwise one of $a,d$ must vanish. Substitution shows that all four coordinates are pairwise perpendicular over $\mathbb R$, so at most two are nonzero.
+
+\medskip\noindent
+\textbf{Two extra bases suffice.} In any extra basis $U$, every column also has at most two nonzero entries. A row meeting column $i$ either occupies it alone, or has support $\{i,j\}$. In the latter case any other row meeting $i$ must also meet $j$ by orthogonality. The span has dimension two. Now expand a row $w$ of another extra basis in the rows of $U$. The coefficients have modulus $1/2$. Cauchy--Schwarz on the at most two terms contributing to $w_i$ gives $|w_i|^2\leq2/4$. Interchanging the bases shows every row has exactly two occupied coordinates with equal modulus and relative phase $\pm\mathrm i$.
+
+These twelve rays are exactly the rows of the balanced $H,J,K$ in our representative. Different matchings meet in one coordinate, so each orthonormal basis uses just one matching. Distinct extra bases use distinct matchings. At least one of $J,K$ occurs. Its first row has squared overlap $(1\pm\Im\omega)/4$ with the third row of $F(\omega)$. Thus $\omega=\pm1$, and the two choices differ only by swapping the last two rows. This proves the reduction for both four and five bases.
+
+\newpage
+\hd{7}{Consequences and reproducibility}
+\noindent
+The graph argument proves all seven cases left open in \cite[Table~3]{sc}. For the graph with a single closed edge, there are two minimizing rays, its endpoints. For the triangle on three vertices with the fourth vertex $\nu$ isolated, (8) gives $\Sigma_G\geq5+2p_\nu$. The coefficient two is optimal, by evaluation at $v_\nu$. This last statement concerns $x=\pi/2\bmod\pi$.
+
+
+
+\noindent
+\textbf{Finding the certificate.}
+The correction in Lemma~\ref{lem:scalar} arises by summing three conditional binary estimates. To find (6), \Lean{find\_squares.py} starts with 80 exact zeros of the target polynomial. Every square must vanish at each zero. Group the products $b_i b_j$ by the Pauli label of $P_iP_j$ up to phase. Each group gives an $80\times7$ matrix of rank five. Pick a two-term null vector from each group. The script recovers the factor two and checks all 491 nonzero coefficients exactly.
+
+\medskip\noindent
+\textbf{Scope of verification.}
+Lean uses the published bases as adjoint maps acting on arbitrary normalized vectors. It proves the entropy bounds with remainders, the exact minima, both pure-state ray counts and the equality criterion on every graph. For the counts it derives 92 candidate support and phase patterns, tests the algebraic criterion on each and identifies rays as sets of vectors under common phase rotation. Concavity extends the bounds to finite ensembles. Lean also verifies all 400 overlaps, spectral decomposition, the purity correction and the counts of density matrices. The reduction in Section~6 is verified with only orthonormality and mutual unbiasedness as hypotheses.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declaration in namespace \Lean{Physics}\\
+\midrule
+Lemma~\ref{lem:scalar} & \Lean{Fourier.scalar\_strong}\\
+Equation (6) & \Lean{Pauli.exact\_certificate}\\
+Equation (7) & \Lean{Pauli.complete\_strong}\\
+Equation (8) with both remainders & \Lean{grid\_strong}\\
+Equality on every graph & \Lean{grid\_eq\_iff}\\
+The forty and sixteen rays & \Lean{Rays.count}, \Lean{Rays.count\_four}\\
+General basis reduction & \Lean{Canonical.classification}\\
+Arbitrary four or five MUBs & \Lean{Canonical.exact\_five}, \Lean{Canonical.exact\_seven}\\
+Purity correction & \Lean{Canonical.purity\_bound}\\
+Density matrices & \Lean{Canonical.count}, \Lean{Canonical.count\_four}\\
+The two minima & \Lean{qFive\_mub}, \Lean{qFive\_grid}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{bwb} S. Brierley, S. Weigert and I. Bengtsson, All mutually unbiased bases in dimensions two to five, \emph{Quantum Inf.\ Comput.} \textbf{10}, 803--820 (2010). \Arx{0907.4097}.
+\bibitem{rmm} A. Riccardi, C. Macchiavello and L. Maccone, Tight entropic uncertainty relations for systems with dimension three to five, \emph{Phys. Rev. A} \textbf{95}, 032109 (2017). \Arx{1701.04304}.
+\bibitem{serino} L. Serino et al., Experimental entropic uncertainty relations in dimensions three to five (2025). \Arx{2507.05025}.
+\bibitem{sc} S. Scacchetti, Entropic uncertainty for three, four and five bases of the Brierley--Weigert--Bengtsson family in dimension four (2026). \Arx{2612.00039v1}.
+\bibitem{geo} A. Muller, M. Saniga, A. Giorgetti, H. de Boutray and F. Holweck, Multi-qubit doilies: Enumeration for all ranks and classification for ranks four and five. \Arx{2206.03599v2}.
+\bibitem{sr} J. S\'anchez-Ruiz, Improved bounds in the entropic uncertainty and certainty relations for complementary observables, \emph{Phys. Lett. A} \textbf{201}, 125--131 (1995).
+\bibitem{wootters} W. K. Wootters, Entanglement of formation of an arbitrary state of two qubits, \emph{Phys. Rev. Lett.} \textbf{80}, 2245--2248 (1998). \Arx{quant-ph/9709029}.
+\bibitem{abdel} K. Abdelkhalek et al., Optimality of entropic uncertainty relations (2015). \Arx{1509.00398}.
+\end{thebibliography}
+\normalsize\input{Manuscript/angles}
+\end{document}

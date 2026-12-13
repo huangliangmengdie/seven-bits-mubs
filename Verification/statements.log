@@ -1,0 +1,110 @@
+def Physics.entropy.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] p => -∑ i, p i * Real.log (p i)
+def Physics.bit : ℝ :=
+Real.log 2
+@[reducible] def Physics.Density.DM : Type :=
+Matrix Four Four ℂ
+structure Physics.Density.Valid (M : DM) : Prop
+number of parameters: 1
+fields:
+  Physics.Density.Valid.psd : Matrix.PosSemidef M
+  Physics.Density.Valid.unitTrace : Matrix.trace M = 1
+constructor:
+  Physics.Density.Valid.mk {M : DM} (psd : Matrix.PosSemidef M) (unitTrace : Matrix.trace M = 1) : Valid M
+def Physics.Density.family : Fin 5 → Mat4 :=
+![fun i j => if i = j then 1 else 0, F (twist (π / 2)), B (-cisBar (π / 2)) (cisBar (π / 2)),
+  J (cisBar (π / 2)) (cisBar (π / 2)), K (cisBar (π / 2)) (cisBar (π / 2))]
+def Physics.F : ℂ → Mat4 :=
+fun X i j => ![![1, 1, 1, 1], ![1, 1, -1, -1], ![1, -1, X, -X], ![1, -1, -X, X]] i j / 2
+def Physics.B : ℂ → ℂ → Mat4 :=
+fun Y Z i j => ![![1, 1, Y, -Y], ![1, 1, -Y, Y], ![1, -1, Z, Z], ![1, -1, -Z, -Z]] i j / 2
+def Physics.J : ℂ → ℂ → Mat4 :=
+fun R S i j => ![![1, R, -1, R], ![1, -R, -1, -R], ![1, S, 1, -S], ![1, -S, 1, S]] i j / 2
+def Physics.K : ℂ → ℂ → Mat4 :=
+fun R S i j => ![![1, R, R, -1], ![1, -R, -R, -1], ![1, S, -S, 1], ![1, -S, S, 1]] i j / 2
+def Physics.twist : ℝ → ℂ :=
+fun x => -Complex.I * cisBar x
+def Physics.cisBar : ℝ → ℂ :=
+fun a => (starRingEnd ℂ) (Complex.exp (↑a * Complex.I))
+def Physics.Density.entry : DM → Mat4 → Four → ℂ :=
+fun M U k => ∑ i, ∑ j, U k i * M i j * (starRingEnd ℂ) (U k j)
+def Physics.Density.distribution : DM → Fin 5 → Four → ℝ :=
+fun M b k => (entry M (family b) k).re
+def Physics.Density.measured : DM → Fin 5 → ℝ :=
+fun M b => entropy (distribution M b) / bit
+def Physics.Density.total : DM → ℝ :=
+fun M => ∑ b, measured M b
+def Physics.Density.purity : DM → ℝ :=
+fun M => (M * M).trace.re
+Physics.Density.overlaps (b c : Fin 5) (k j : Four) :
+  Complex.normSq (∑ i, family c j i * (starRingEnd ℂ) (family b k i)) = if c = b then if j = k then 1 else 0 else 1 / 4
+Physics.Density.exact_seven : IsLeast (Density.total '' {M | Valid M}) 7
+Physics.Density.count : {M | Valid M ∧ Density.total M = 7}.ncard = 40
+Physics.Density.purity_bound {M : DM} (h : Valid M) : 7 + (1 - purity M) / bit ≤ Density.total M
+Physics.Density.exact_five (b : Fin 5) : IsLeast (dropOne b '' {M | Valid M}) 5
+Physics.Density.count_four (b : Fin 5) : {M | Valid M ∧ dropOne b M = 5}.ncard = 16
+Physics.Density.four_purity_bound {M : DM} (h : Valid M) (b : Fin 5) : 5 + (1 - purity M) / bit ≤ dropOne b M
+Physics.Density.eq_seven {M : DM} (h : Valid M) : Density.total M = 7 ↔ ∃ v, Normalized v ∧ M = projector v ∧ mub v = 7
+Physics.Rays.classify {v : State} (hv : Normalized v) : mub v = 7 ↔ ∃! l, v ∈ Rays.ray ↑l
+Physics.Rays.entropy_profile {v : State} (hv : Normalized v) (h : mub v = 7) :
+  (∀ (i : Fin 5), Rays.measurements v i = 1 ∨ Rays.measurements v i = 2) ∧ {i | Rays.measurements v i = 2}.card = 2
+Physics.Fourier.scalar_strong {a b c d x y z : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hd : 0 ≤ d)
+  (hn : a + b + c + d = 1) (hx : x = a + b - c - d) (hy : y = a - b + c - d) (hz : z = a - b - c + d) :
+  2 - Fourier.energy x y z + Fourier.correction x y z + (Fourier.slack x + Fourier.slack y + Fourier.slack z) / 120 ≤
+    Fourier.sh a b c d
+Physics.Pauli.exact_certificate (a b c d : ℂ) :
+  2 * (3 * Pauli.size a b c d * Pauli.totalTriple a b c d - Pauli.totalPairs a b c d) = Pauli.certificate a b c d
+Physics.Matching.matching_nonneg {a b c d : ℂ} (nv : Vertex.unit a b c d) : 0 ≤ Pauli.totalCorrection a b c d
+Physics.qFive_mub : qFive (π / 2) (π / 2) (π / 2) (π / 2) (π / 2) (π / 2) (π / 2) = 7
+def Physics.maxDegree : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun y z r s t u => max (max (degA z r t) (degB y r u)) (max (degC y s t) (degD z s u))
+Physics.qFive_grid {x y z r s t u : ℝ} (hx : Quarter x) (hy : Grid y) (hz : Grid z) (hr : Grid r) (hs : Grid s)
+  (ht : Grid t) (hu : Grid u) : qFive x y z r s t u = 7 - maxDegree y z r s t u
+Physics.grid_eq_iff {x y z r s t u : ℝ} (hx : Quarter x) (hy : Grid y) (hz : Grid z) (hr : Grid r) (hs : Grid s)
+  (ht : Grid t) (hu : Grid u) {a b c d : ℂ} (nv : Vertex.unit a b c d) :
+  Physics.five x y z r s t u (Vertex.V a b c d) = qFive x y z r s t u ↔
+    mub (Vertex.V a b c d) = 7 ∧ optimalSupport y z r s t u a b c d
+Physics.qIFJ_ge_three (x r s : ℝ) : 3 ≤ qIFJ x r s
+Physics.qIFK_ge_three (x t u : ℝ) : 3 ≤ qIFK x t u
+Physics.qIFJK_ge_four (x r s t u : ℝ) : 4 ≤ qIFJK x r s t u
+def Physics.Locus : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun x y z r s => Closed r ∧ Closed s ∨ Quarter x ∧ Closed y ∧ Closed z ∨ (Closed r ∨ Closed s) ∧ (Closed y ∨ Closed z)
+Physics.qJ_eq_four_iff (x y z r s : ℝ) : qJ x y z r s = 4 ↔ Locus x y z r s
+Physics.qK_eq_four_iff (x y z t u : ℝ) : qK x y z t u = 4 ↔ Locus x y z t u
+Physics.Stability.angle_bound (x y z r s t u : ℝ) :
+  Stability.g (Stability.dStar y z r s t u / 2) ≤ qFive x y z r s t u - 4 ∧
+    qFive x y z r s t u - 4 ≤ 3 * Stability.g (Stability.dStar y z r s t u)
+def Physics.Canonical.ON : Mat4 → Prop :=
+fun A => ∀ (i j : Four), Canonical.pair (A i) (A j) = if i = j then 1 else 0
+def Physics.Canonical.MU : Mat4 → Mat4 → Prop :=
+fun A B => ∀ (i j : Four), Complex.normSq (Canonical.pair (A i) (B j)) = 1 / 4
+structure Physics.Canonical.Family.{u_1} {α : Type u_1} (U : α → Mat4) : Prop
+number of parameters: 2
+fields:
+  Physics.Canonical.Family.orth : ∀ (a : α), Canonical.ON (U a)
+  Physics.Canonical.Family.unbiased : ∀ (a b : α), a ≠ b → Canonical.MU (U a) (U b)
+constructor:
+  Physics.Canonical.Family.mk.{u_1} {α : Type u_1} {U : α → Mat4} (orth : ∀ (a : α), Canonical.ON (U a))
+    (unbiased : ∀ (a b : α), a ≠ b → Canonical.MU (U a) (U b)) : Canonical.Family U
+Physics.Canonical.classification.{u_1} {α : Type u_1} {U : α → Mat4} (h : Canonical.Family U) (a b c d : α) (ab : a ≠ b)
+  (ca : c ≠ a) (cb : c ≠ b) (da : d ≠ a) (db : d ≠ b) (cd : c ≠ d) :
+  ∃ T label,
+    Canonical.ON T ∧ Function.Injective label ∧ ∀ (i : α), Canonical.Same (Canonical.coords (U i) T) (family (label i))
+Physics.Canonical.exact_seven {U : Fin 5 → Mat4} (h : Canonical.Family U) :
+  IsLeast (Canonical.sumEntropy U '' {M | Valid M}) 7
+Physics.Canonical.exact_five {U : Fin 4 → Mat4} (h : Canonical.Family U) :
+  IsLeast (Canonical.sumEntropy U '' {M | Valid M}) 5
+Physics.Canonical.count {U : Fin 5 → Mat4} (h : Canonical.Family U) :
+  {M | Valid M ∧ Canonical.sumEntropy U M = 7}.ncard = 40
+Physics.Canonical.count_four {U : Fin 4 → Mat4} (h : Canonical.Family U) :
+  {M | Valid M ∧ Canonical.sumEntropy U M = 5}.ncard = 16
+Physics.Canonical.rank_one {U : Fin 5 → Mat4} (h : Canonical.Family U) {M : DM} (hm : Valid M)
+  (e : Canonical.sumEntropy U M = 7) : ∃ v, Normalized v ∧ M = projector v
+Physics.Canonical.entropy_profile {U : Fin 5 → Mat4} (h : Canonical.Family U) {M : DM} (hm : Valid M)
+  (e : Canonical.sumEntropy U M = 7) :
+  (∀ (i : Fin 5), Canonical.measure (U i) M = 1 ∨ Canonical.measure (U i) M = 2) ∧
+    {i | Canonical.measure (U i) M = 2}.card = 2
+Physics.Canonical.purity_bound {U : Fin 5 → Mat4} (h : Canonical.Family U) {M : DM} (hm : Valid M) :
+  7 + (1 - purity M) / bit ≤ Canonical.sumEntropy U M
+Physics.Canonical.four_purity_bound {U : Fin 4 → Mat4} (h : Canonical.Family U) {M : DM} (hm : Valid M) :
+  5 + (1 - purity M) / bit ≤ Canonical.sumEntropy U M
